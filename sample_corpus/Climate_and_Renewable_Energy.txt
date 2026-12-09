@@ -1,0 +1,13 @@
+Global climate mitigation depends on transitioning away from fossil-fuel combustion toward zero-emission power generation and grid-scale energy storage. Understanding the physical mechanisms behind clean technologies is essential for sustainable engineering.
+
+Photovoltaic Cells and Semiconductor Electron Excitation
+Solar power generation relies on photovoltaic (PV) cells fabricated from doped crystalline silicon semiconductors arranged in a p-n junction. When incident photons from sunlight strike the semiconductor lattice with energy exceeding the material's bandgap, they transfer energy to bound valence electrons, knocking them free into the conduction band. This photoexcitation creates electron-hole pairs that are separated by the internal electric field at the junction, driving a direct electric current through an external circuit.
+
+Wind Turbines and Aerodynamic Lift
+Modern utility-scale wind turbines harvest kinetic energy from atmospheric air currents using airfoil-shaped rotor blades. As moving air flows over the curved blade profile, a pressure differential develops between the upper and lower surfaces, generating aerodynamic lift that rotates the central hub. A drivetrain gearbox steps up the rotational speed to drive an electromagnetic generator, inducing alternating current via Faraday's law of electromagnetic induction.
+
+Lithium-Ion Batteries and Grid Storage
+Because renewable generation fluctuates with weather and diurnal cycles, electrochemical energy storage stabilizes electrical grids. Lithium-ion batteries operate by shuttling lithium ions between a graphitic anode and a transition-metal-oxide cathode through a non-aqueous liquid electrolyte. During discharge, ions intercalate into the cathode while electrons travel through the external load, delivering reliable backup power when solar irradiance or wind speeds drop.
+
+Greenhouse Effect and Carbon Sequestration
+Atmospheric carbon dioxide and methane trap outgoing longwave infrared radiation emitted by Earth's surface, intensifying planetary warming. Carbon capture and storage (CCS) mitigates industrial emissions by separating carbon dioxide from flue gases using amine solvents and injecting the compressed supercritical fluid into deep saline aquifers for permanent geological mineralization.

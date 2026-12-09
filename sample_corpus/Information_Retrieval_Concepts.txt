@@ -1,0 +1,19 @@
+Information Retrieval (IR) is the discipline of obtaining relevant information resources from a collection of unstructured or semi-structured data in response to a user's information need. Classical IR systems rely on lexical matching, where queries and documents are compared based on exact keyword overlap.
+
+Boolean Retrieval and Inverted Indexes
+The foundational data structure of classical search engines is the inverted index. An inverted index maps every unique term in a vocabulary to a postings list of document identifiers where that term appears. Boolean retrieval evaluates logical expressions using AND, OR, and NOT operators over these postings lists. While fast and deterministic, Boolean retrieval treats all matching documents equally and cannot rank results by relevance, nor can it handle synonyms or morphological variations without manual query expansion.
+
+TF-IDF and Okapi BM25
+To rank documents by relevance, Term Frequency-Inverse Document Frequency (TF-IDF) weights each term by how often it occurs in a document (TF) scaled by how rare it is across the entire corpus (IDF). Okapi BM25 refines TF-IDF using a probabilistic ranking framework with term frequency saturation (controlled by parameter k1, typically 1.2 to 2.0) and document length normalization (controlled by parameter b, typically 0.75). BM25 remains a strong lexical baseline in enterprise search, but it suffers from the vocabulary mismatch problem: when a user asks a question using different words than the source text, exact token matching fails.
+
+Dense Passage Retrieval (DPR) and Semantic Search
+Dense Passage Retrieval overcomes vocabulary mismatch by encoding queries and passages into continuous low-dimensional vector representations using Transformer-based bi-encoders such as all-MiniLM-L6-v2 or BERT. Unlike sparse bag-of-words vectors, dense embeddings capture semantic similarity, synonyms, and contextual meaning in a shared 384-dimensional or 768-dimensional latent space. When embeddings are L2-normalized, the inner product equals cosine similarity, enabling fast nearest-neighbor retrieval.
+
+FAISS and Approximate Nearest Neighbor Search
+Facebook AI Similarity Search (FAISS) is a high-performance library for efficient similarity search and clustering of dense vectors. For small to medium corpora, IndexFlatIP performs exact inner product search across all normalized vectors. For web-scale collections containing millions of passages, Hierarchical Navigable Small World (HNSW) graphs or Inverted File (IVF) indexes trade a negligible amount of recall for sub-millisecond query latency.
+
+Extractive Question-Answering Readers
+In a two-stage retrieve-and-read architecture, the dense retriever fetches the top-k candidate passages, and a cross-encoder reader such as DistilBERT fine-tuned on SQuAD (distilbert-base-cased-distilled-squad) processes the query and each passage jointly. The reader predicts start and end token logits to extract the exact contiguous answer span along with a calibrated confidence probability.
+
+IR Evaluation Metrics
+Retrieval quality is measured using ranked evaluation metrics. Precision@K measures the fraction of retrieved documents in the top K results that are relevant. Recall@K measures the fraction of all relevant documents in the corpus that appear within the top K results. Mean Reciprocal Rank (MRR) evaluates how high the first relevant passage is ranked, computed as the average of 1/rank across all queries. Mean Average Precision (MAP) summarizes precision across all recall levels for multi-relevant-document queries.
